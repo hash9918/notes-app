@@ -1,0 +1,96 @@
+/* ─── DashboardPage.module.css ─────────────────────────────────────────────── */
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  flex: 1;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 32px 24px 100px;
+}
+
+.center {
+  display: flex;
+  justify-content: center;
+  padding-top: 80px;
+}
+
+/* ─── Empty state ─────────────────────────────────────────────────────────── */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 100px;
+  gap: 8px;
+  text-align: center;
+}
+
+.emptyTitle {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.emptySubtitle {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* ─── Sections (pinned / other) ───────────────────────────────────────────── */
+.section {
+  margin-bottom: 32px;
+}
+
+.sectionLabel {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+/* ─── Notes grid ──────────────────────────────────────────────────────────── */
+/* CSS columns creates the masonry-like layout.
+   Notes fill columns top-to-bottom, then wrap to the next column.
+   This is simpler than a JS masonry library for a notes app. */
+.grid {
+  columns: 4 240px; /* max 4 columns, each at least 240px wide */
+  column-gap: 16px;
+}
+
+@media (max-width: 600px) {
+  .grid { columns: 1; }
+}
+
+/* ─── Floating action button ──────────────────────────────────────────────── */
+.fab {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #0f0f0f;
+  font-size: 28px;
+  font-weight: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  transition: transform 0.15s, background 0.15s;
+  z-index: 10;
+}
+.fab:hover {
+  transform: scale(1.08);
+  background: var(--accent-hover);
+}
+.fab:active { transform: scale(0.96); }

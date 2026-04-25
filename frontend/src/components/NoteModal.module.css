@@ -1,0 +1,187 @@
+/* ─── NoteModal.module.css ──────────────────────────────────────────────────── */
+
+/* Backdrop: semi-transparent overlay covering the whole screen */
+.backdrop {
+  position: fixed;
+  inset: 0; /* shorthand for top/right/bottom/left: 0 */
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 200;
+  backdrop-filter: blur(4px);
+  animation: backdropIn 0.15s ease;
+}
+
+@keyframes backdropIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.modal {
+  width: 100%;
+  max-width: 560px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-focus);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: modalIn 0.2s ease;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.96) translateY(8px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Title input — styled to look like a heading, not a form field */
+.titleInput {
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+  width: 100%;
+  font-family: 'Inter', sans-serif;
+}
+.titleInput::placeholder { color: var(--text-muted); }
+
+/* Content textarea */
+.contentArea {
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  color: var(--text-secondary);
+  width: 100%;
+  resize: vertical; /* user can drag to resize vertically */
+  min-height: 120px;
+  line-height: 1.7;
+  font-family: 'Inter', sans-serif;
+}
+.contentArea::placeholder { color: var(--text-muted); }
+
+/* ─── Image previews ──────────────────────────────────────────────────────── */
+.imagePreviews {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.previewWrapper {
+  position: relative;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.previewImg {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  display: block;
+}
+
+.removeImg {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.7);
+  color: white;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.1s;
+}
+.previewWrapper:hover .removeImg { opacity: 1; }
+
+/* ─── Error message ───────────────────────────────────────────────────────── */
+.error {
+  font-size: 13px;
+  color: var(--danger);
+  padding: 8px 0;
+}
+
+/* ─── Toolbar ─────────────────────────────────────────────────────────────── */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.toolbarLeft {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.toolbarRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Icon buttons in the toolbar */
+.toolBtn {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  transition: background 0.12s, color 0.12s;
+  cursor: pointer;
+}
+.toolBtn:hover {
+  background: var(--bg-card-hover);
+  color: var(--text-primary);
+}
+.active { color: var(--accent) !important; }
+
+/* ─── Color picker dots ────────────────────────────────────────────────────── */
+.colorPicker {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 6px;
+}
+
+.colorDot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.12s, border-color 0.12s;
+}
+.colorDot:hover { transform: scale(1.2); }
+.colorActive {
+  border-color: var(--text-primary) !important;
+  transform: scale(1.15);
+}
+
+/* Color dot backgrounds */
+.color_default { background: #444; }
+.color_yellow  { background: #e8c547; }
+.color_green   { background: #4caf76; }
+.color_blue    { background: #4a90d9; }
+.color_pink    { background: #d96a8a; }
+.color_purple  { background: #8a6ad9; }
